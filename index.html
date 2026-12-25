@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <link rel="icon" type="image/png" href="./images/favicon.png.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LUMORA | Luxury Perfume</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+:root{
+
+--black:#050505;
+--dark:#101010;
+--card:#181818;
+--white:#ffffff;
+--gray:#c9c9c9;
+
+--emerald:#00c27a;
+--emeraldLight:#39ffb2;
+
+--transition:.45s ease;
+
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+background:var(--black);
+color:var(--white);
+overflow-x:hidden;
+background-image: url("./images/main.png");
+}
+
+body::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+body::-webkit-scrollbar-thumb{
+
+background:var(--emerald);
+
+}
+
+body::-webkit-scrollbar-track{
+
+background:#111;
+
+}
+
+img{
+
+max-width:100%;
+display:block;
+
+}
+
+a{
+
+text-decoration:none;
+
+}
+
+section{
+
+position:relative;
+
+}
+
+::selection{
+
+background:var(--emerald);
+color:#fff;
+
+}
+
+
+/*==========================
+Loading
+===========================*/
+
+.loader{
+
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999999;
+transition:1s;
+
+}
+
+.loader.hide{
+
+opacity:0;
+visibility:hidden;
+
+}
+
+.loader h1{
+
+font-size:70px;
+letter-spacing:10px;
+font-family:'Cormorant Garamond',serif;
+color:var(--emerald);
+animation:pulse 2s infinite;
+
+}
+
+.loader p{
+
+margin-top:15px;
+color:#aaa;
+letter-spacing:8px;
+font-size:13px;
+
+}
+
+@keyframes pulse{
+
+0%,100%{
+
+opacity:.5;
+transform:scale(1);
+
+}
+
+50%{
+
+opacity:1;
+transform:scale(1.06);
+
+}
+
+}
+
+/*==========================
+Hero
+===========================*/
+
+.hero{
+
+min-height:100vh;
+
+background-image:url("./images/main.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+position:relative;
+
+overflow:hidden;
+background: #00000033;
+}
+
+
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:rgba(0,0,0,.15);
+
+}
+
+@keyframes bgMove{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.08);
+
+}
+
+}
+
+/* Fog */
+
+.hero::after{
+
+content:"";
+position:absolute;
+inset:0;
+
+background:
+
+radial-gradient(circle at 30% 20%,
+rgba(255,255,255,.05),
+transparent 45%),
+
+radial-gradient(circle at 70% 70%,
+rgba(0,194,122,.08),
+transparent 40%);
+
+mix-blend-mode:screen;
+animation:fog 10s linear infinite;
+
+z-index:-2;
+
+}
+
+@keyframes fog{
+
+from{
+
+transform:translateX(-50px);
+
+}
+
+to{
+
+transform:translateX(50px);
+
+}
+
+}
+
+/* Dust */
+
+.dust{
+
+position:absolute;
+width:100%;
+height:100%;
+left:0;
+top:0;
+pointer-events:none;
+z-index:-1;
+
+}
+
+.dust span{
+
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.15;
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(50px);
+
+opacity:0;
+
+}
+
+30%{
+
+opacity:.25;
+
+}
+
+100%{
+
+transform:translateY(-110vh);
+
+opacity:0;
+
+}
+
+}
+
+/* Hero Content */
+
+.hero-content{
+
+position:absolute;
+
+top:12%;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:min(900px,90%);
+
+text-align:center;
+
+z-index:20;
+
+}
+
+.small{
+
+font-size:14px;
+letter-spacing:5px;
+text-transform:uppercase;
+color:var(--emerald);
+margin-bottom:25px;
+opacity:0;
+
+animation:fadeUp 1s forwards;
+animation-delay:1.3s;
+
+}
+
+.typewriter{
+
+font-size:78px;
+line-height:1.05;
+font-family:'Cormorant Garamond',serif;
+min-height:180px;
+font-weight:700;
+
+}
+
+.typewriter span{
+
+border-right:3px solid var(--emerald);
+padding-right:5px;
+
+animation:blink .7s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+
+border-color:transparent;
+
+}
+
+}
+
+.description{
+
+font-size:18px;
+line-height:1.8;
+color:#d4d4d4;
+margin:25px 0 45px;
+
+opacity:0;
+transform:translateY(40px);
+
+animation:fadeUp 1s forwards;
+animation-delay:5.7s;
+
+}
+
+@keyframes fadeUp{
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.hero-buttons{
+
+display:flex;
+gap:20px;
+opacity:0;
+
+transform:translateY(40px);
+
+animation:fadeUp 1s forwards;
+animation-delay:6.2s;
+
+}
+
+.btn{
+
+padding:17px 42px;
+border-radius:50px;
+font-weight:600;
+letter-spacing:2px;
+cursor:pointer;
+transition:var(--transition);
+
+position:relative;
+overflow:hidden;
+
+}
+
+.primary{
+
+background:var(--emerald);
+color:#fff;
+
+box-shadow:
+
+0 0 30px rgba(0,194,122,.35);
+
+}
+
+.primary::before{
+
+content:"";
+position:absolute;
+
+left:-120%;
+top:0;
+
+width:100%;
+height:100%;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.5),
+transparent);
+
+transition:1s;
+
+}
+
+.primary:hover::before{
+
+left:120%;
+
+}
+
+.primary:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+
+0 0 45px rgba(0,194,122,.55);
+
+}
+
+.secondary{
+
+border:1px solid rgba(255,255,255,.2);
+color:#fff;
+background:transparent;
+
+}
+
+.secondary:hover{
+
+border-color:var(--emerald);
+
+background:rgba(0,194,122,.08);
+
+}
+
+/* Scroll */
+
+.scroll{
+
+position:absolute;
+bottom:35px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:12px;
+color:#fff;
+font-size:13px;
+letter-spacing:3px;
+
+animation:upDown 2s infinite;
+
+}
+
+.scroll i{
+
+font-size:22px;
+color:var(--emerald);
+
+}
+
+@keyframes upDown{
+
+50%{
+
+transform:translate(-50%,-12px);
+
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.hero{
+
+justify-content:center;
+text-align:center;
+padding:80px 7%;
+
+}
+
+.hero-content{
+
+max-width:100%;
+
+}
+
+.typewriter{
+
+font-size:58px;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+flex-wrap:wrap;
+
+}
+
+}
+
+@media(max-width:650px){
+
+.typewriter{
+
+font-size:40px;
+min-height:120px;
+
+}
+
+.description{
+
+font-size:15px;
+
+}
+
+.loader h1{
+
+font-size:48px;
+
+}
+
+
+
+}
+
+
+
+/*=========================
+Experience
+==========================*/
+
+.experience{
+
+padding:140px 8%;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:80px;
+
+background:#050505;
+
+}
+
+.tag{
+
+display:inline-block;
+
+letter-spacing:4px;
+
+color:var(--emerald);
+
+margin-bottom:25px;
+
+}
+
+.exp-left h2{
+
+font-size:62px;
+
+font-family:'Cormorant Garamond',serif;
+
+line-height:1.1;
+
+}
+
+.feature{
+
+display:flex;
+
+gap:30px;
+
+padding:35px 0;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+transition:.45s;
+
+}
+
+.feature:hover{
+
+padding-left:20px;
+
+}
+
+.number{
+
+font-size:34px;
+
+font-family:'Cormorant Garamond',serif;
+
+color:var(--emerald);
+
+min-width:70px;
+
+}
+
+.feature h3{
+
+font-size:26px;
+
+margin-bottom:10px;
+
+}
+
+.feature p{
+
+color:#bdbdbd;
+
+line-height:1.8;
+
+}
+
+.reveal{
+
+opacity:0;
+
+transform:translateY(80px);
+
+transition:1s;
+
+}
+
+.reveal.active{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+@media(max-width:900px){
+
+.experience{
+
+grid-template-columns:1fr;
+
+}
+
+.exp-left h2{
+
+font-size:44px;
+
+}
+
+}
+
+
+
+/*=========================
+Slider
+==========================*/
+
+.showcase{
+
+padding:140px 8%;
+background: #00000067;
+}
+
+.section-title{
+
+text-align:center;
+margin-bottom:70px;
+
+}
+
+.section-title span{
+
+letter-spacing:4px;
+color:var(--emerald);
+
+}
+
+.section-title h2{
+
+margin-top:18px;
+font-size:60px;
+font-family:'Cormorant Garamond',serif;
+
+}
+
+.slider{
+
+position:relative;
+height:720px;
+border-radius:35px;
+overflow:hidden;
+
+box-shadow:
+
+0 0 60px rgba(0,0,0,.55);
+
+}
+
+.slide{
+
+position:absolute;
+inset:0;
+
+opacity:0;
+
+transform:scale(1.15);
+
+transition:
+
+opacity 1.4s ease,
+
+transform 6s linear;
+
+}
+
+.slide.active{
+
+opacity:1;
+transform:scale(1);
+
+z-index:5;
+
+}
+
+.slide img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+
+}
+
+.overlay{
+
+position:absolute;
+inset:0;
+
+background:
+
+linear-gradient(to top,
+rgba(0,0,0,.82),
+rgba(0,0,0,.1));
+
+}
+
+.content{
+
+position:absolute;
+
+left:70px;
+bottom:70px;
+
+max-width:520px;
+
+}
+
+.content h3{
+
+font-size:55px;
+font-family:'Cormorant Garamond',serif;
+
+margin-bottom:18px;
+
+opacity:0;
+transform:translateY(50px);
+
+transition:1s;
+
+}
+
+.content p{
+
+font-size:18px;
+line-height:1.8;
+
+color:#ddd;
+
+opacity:0;
+transform:translateY(50px);
+
+transition:1.3s;
+
+}
+
+.slide.active h3{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+.slide.active p{
+
+opacity:1;
+transform:translateY(0);
+
+transition-delay:.25s;
+
+}
+
+@media(max-width:992px){
+
+.slider{
+
+height:560px;
+
+}
+
+.section-title h2{
+
+font-size:42px;
+
+}
+
+.content{
+
+left:35px;
+bottom:35px;
+
+}
+
+.content h3{
+
+font-size:38px;
+
+}
+
+}
+
+@media(max-width:650px){
+
+.slider{
+
+height:420px;
+
+}
+
+.content{
+
+left:20px;
+bottom:25px;
+
+max-width:90%;
+
+}
+
+.content h3{
+
+font-size:30px;
+
+}
+
+.content p{
+
+font-size:15px;
+
+}
+
+.section-title h2{
+
+font-size:32px;
+
+}
+
+}
+
+/*=========================
+CTA
+==========================*/
+
+.cta{
+
+position:relative;
+
+padding:180px 8%;
+
+overflow:hidden;
+
+background:#050505;
+
+text-align:center;
+
+}
+
+.cta-bg{
+
+position:absolute;
+
+inset:0;
+
+background:
+
+radial-gradient(circle at center,
+
+rgba(0,194,122,.15),
+
+transparent 65%);
+
+animation:pulseGlow 6s infinite;
+
+}
+
+@keyframes pulseGlow{
+
+50%{
+
+transform:scale(1.2);
+
+opacity:.5;
+
+}
+
+}
+
+.cta-content{
+
+position:relative;
+
+z-index:2;
+
+max-width:850px;
+
+margin:auto;
+
+}
+
+.mini-title{
+
+letter-spacing:5px;
+
+color:var(--emerald);
+
+}
+
+.cta h2{
+
+margin:25px 0;
+
+font-size:72px;
+
+font-family:'Cormorant Garamond',serif;
+
+line-height:1.05;
+
+}
+
+.cta p{
+
+max-width:700px;
+
+margin:auto;
+
+line-height:1.9;
+
+color:#cfcfcf;
+
+margin-bottom:45px;
+
+}
+
+/*=========================
+Contact
+==========================*/
+
+.contact{
+
+padding:120px 8%;
+
+background:#08080859
+
+}
+
+.contact-card{
+
+padding:70px;
+
+border-radius:35px;
+
+background:rgba(255,255,255,.04);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.contact-card h2{
+
+font-size:60px;
+
+font-family:'Cormorant Garamond',serif;
+
+margin-bottom:20px;
+
+}
+
+.contact-card p{
+
+color:#bbb;
+
+margin-bottom:45px;
+
+line-height:1.8;
+
+}
+
+.socials{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+}
+
+.social{
+
+padding:28px;
+
+border-radius:22px;
+
+background:#111;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:16px;
+
+transition:.45s;
+
+border:1px solid rgba(255,255,255,.05);
+
+}
+
+.social i{
+
+font-size:34px;
+
+color:var(--emerald);
+
+transition:.45s;
+
+}
+
+.social span{
+
+color:#fff;
+
+}
+
+.social:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 0 35px rgba(0,194,122,.25);
+
+border-color:rgba(0,194,122,.45);
+
+}
+
+.social:hover i{
+
+transform:scale(1.3) rotate(8deg);
+
+}
+
+@media(max-width:900px){
+
+.socials{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.cta h2{
+
+font-size:50px;
+
+}
+
+.contact-card h2{
+
+font-size:42px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.socials{
+
+grid-template-columns:1fr;
+
+}
+
+.contact-card{
+
+padding:35px;
+
+}
+
+.cta h2{
+
+font-size:38px;
+
+}
+
+}
+
+
+
+
+/*=========================
+Sound Button
+==========================*/
+
+.sound-toggle{
+
+position:fixed;
+
+right:35px;
+
+bottom:35px;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:14px 20px;
+
+background:rgba(20,20,20,.78);
+
+backdrop-filter:blur(16px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:40px;
+
+cursor:pointer;
+
+z-index:9999;
+
+transition:.45s;
+
+}
+
+.sound-toggle:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+
+0 0 30px rgba(0,194,122,.35);
+
+}
+
+.sound-toggle i{
+
+color:var(--emerald);
+
+font-size:18px;
+
+}
+
+.sound-toggle span{
+
+font-size:12px;
+
+letter-spacing:3px;
+
+color:#fff;
+
+}
+
+/*=========================
+Ambient Light
+==========================*/
+
+.ambient-light{
+
+position:fixed;
+
+width:500px;
+
+height:500px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(circle,
+
+rgba(0,194,122,.14),
+
+transparent 70%);
+
+pointer-events:none;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+mix-blend-mode:screen;
+
+z-index:-1;
+
+transition:.15s linear;
+
+}
+
+/*=========================
+Magnetic Hover
+==========================*/
+
+.magnetic{
+
+transition:
+
+transform .25s ease;
+
+}
+
+/*=========================
+Image Shine
+==========================*/
+
+.slide{
+
+overflow:hidden;
+
+}
+
+.slide::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-150%;
+
+width:40%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.28),
+
+transparent);
+
+transform:skewX(-25deg);
+
+transition:1.3s;
+
+z-index:20;
+
+}
+
+.slide.active::before{
+
+left:170%;
+
+}
+
+/*=========================
+Hero Gradient Glow
+==========================*/
+
+.hero-glow{
+
+position:absolute;
+
+width:650px;
+
+height:650px;
+
+right:-220px;
+
+top:-120px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(circle,
+
+rgba(0,194,122,.18),
+
+transparent 70%);
+
+filter:blur(20px);
+
+animation:rotateGlow 18s linear infinite;
+
+z-index:-1;
+
+}
+
+@keyframes rotateGlow{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/*=========================
+Floating Animation
+==========================*/
+
+.primary{
+
+animation:floating 4s ease-in-out infinite;
+
+}
+
+@keyframes floating{
+
+50%{
+
+transform:translateY(-5px);
+
+}
+
+}
+
+/*=========================
+Icon Pulse
+==========================*/
+
+.social i{
+
+animation:iconPulse 3s infinite;
+
+}
+
+@keyframes iconPulse{
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+
+
+
+/*=========================
+Quote Section
+==========================*/
+
+.quote-section{
+
+position:relative;
+
+padding:180px 8%;
+
+text-align:center;
+
+overflow:hidden;
+
+background:#050505;
+
+}
+
+.quote-bg{
+
+position:absolute;
+
+inset:0;
+
+background:
+
+radial-gradient(circle at center,
+
+rgba(0,194,122,.12),
+
+transparent 65%);
+
+animation:bgPulse 8s infinite;
+
+}
+
+@keyframes bgPulse{
+
+50%{
+
+transform:scale(1.25);
+
+opacity:.35;
+
+}
+
+}
+
+.quote-content{
+
+position:relative;
+
+z-index:5;
+
+}
+
+.quote-content h2{
+
+font-size:78px;
+
+line-height:1;
+
+font-family:'Cormorant Garamond',serif;
+
+margin-bottom:20px;
+
+}
+
+.quote-content h3{
+
+font-size:36px;
+
+color:var(--emerald);
+
+margin-bottom:35px;
+
+font-weight:500;
+
+}
+
+.quote-content p{
+
+max-width:700px;
+
+margin:auto;
+
+line-height:2;
+
+color:#cfcfcf;
+
+}
+
+/*=========================
+Footer
+==========================*/
+
+.ending{
+
+padding:60px 8%;
+
+text-align:center;
+
+background:url("./images/image.png");
+
+border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.ending h2{
+
+font-size:48px;
+
+font-family:'Cormorant Garamond',serif;
+
+letter-spacing:8px;
+
+margin-bottom:15px;
+
+}
+
+.ending p{
+
+letter-spacing:3px;
+
+font-size:13px;
+
+color:#8d8d8d;
+
+}
+
+/*=========================
+Image Floating
+==========================*/
+
+.slide img{
+
+animation:slowFloat 8s ease-in-out infinite;
+
+}
+
+@keyframes slowFloat{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/*=========================
+Glass Border
+==========================*/
+
+.contact-card,
+.slider{
+
+position:relative;
+
+}
+
+.contact-card::after,
+.slider::after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+border-radius:inherit;
+
+padding:1px;
+
+background:
+
+linear-gradient(135deg,
+
+rgba(255,255,255,.18),
+
+transparent,
+
+rgba(0,194,122,.35));
+
+-webkit-mask:
+
+linear-gradient(#fff 0 0) content-box,
+
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+
+mask-composite:exclude;
+
+pointer-events:none;
+
+}
+
+
+
+
+
+/* Ripple */
+
+.btn{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.ripple{
+
+position:absolute;
+
+width:15px;
+
+height:15px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.45);
+
+transform:translate(-50%,-50%);
+
+animation:ripple .7s linear;
+
+}
+
+@keyframes ripple{
+
+to{
+
+width:450px;
+
+height:450px;
+
+opacity:0;
+
+}
+}
+
+
+
+/*=====================
+NAVBAR
+======================*/
+
+.navbar{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+padding:22px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+z-index:99999;
+
+transition:.45s;
+
+}
+
+.navbar.active{
+
+background:rgba(0,0,0,.72);
+
+backdrop-filter:blur(18px);
+
+padding:18px 8%;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+
+
+.navbar ul{
+
+display:flex;
+
+gap:45px;
+
+list-style:none;
+
+}
+
+.navbar ul a{
+
+color:#fff;
+
+font-size:15px;
+
+letter-spacing:2px;
+
+transition:.35s;
+
+position:relative;
+
+}
+
+.navbar ul a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-7px;
+
+width:0;
+
+height:2px;
+
+background:var(--emerald);
+
+transition:.35s;
+
+}
+
+.navbar ul a:hover::after{
+
+width:100%;
+
+}
+
+.navbar ul a:hover{
+
+color:var(--emerald);
+
+}
+
+.menu{
+
+display:none;
+
+font-size:28px;
+
+cursor:pointer;
+
+}
+
+@media(max-width:900px){
+
+.menu{
+
+display:block;
+
+}
+
+.navbar ul{
+
+position:absolute;
+
+top:100%;
+
+left:0;
+
+width:100%;
+
+background:#050505;
+
+flex-direction:column;
+
+align-items:center;
+
+padding:25px;
+
+display:none;
+
+}
+
+.navbar ul.show{
+
+display:flex;
+
+}
+
+}
+
+
+
+.hero::before{
+
+filter:saturate(1.1);
+
+}
+
+.hero::after{
+
+backdrop-filter:blur(1px);
+
+}
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+transparent 96%,
+
+rgba(255,255,255,.02) 100%
+
+);
+
+background-size:100% 5px;
+
+pointer-events:none;
+
+z-index:2;
+
+opacity:.25;
+
+}
+
+.social{
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.social::before{
+
+content:"";
+
+position:absolute;
+
+left:-150%;
+
+top:0;
+
+width:60%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.22),
+
+transparent);
+
+transform:skewX(-25deg);
+
+transition:1s;
+
+}
+
+.social:hover::before{
+
+left:170%;
+
+}
+
+/*==============================
+FINAL CINEMATIC EFFECTS
+===============================*/
+
+/* Black & White Intro */
+
+.hero{
+filter:grayscale(100%);
+animation:colorBack 2.8s ease forwards;
+}
+
+@keyframes colorBack{
+
+to{
+
+filter:grayscale(0);
+
+}
+
+}
+
+/* Smoke Layer */
+
+.smoke{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+background:
+
+radial-gradient(circle at 20% 30%,rgba(255,255,255,.03),transparent 28%),
+
+radial-gradient(circle at 75% 70%,rgba(255,255,255,.025),transparent 25%),
+
+radial-gradient(circle at 40% 90%,rgba(255,255,255,.02),transparent 35%);
+
+mix-blend-mode:screen;
+
+animation:smokeMove 18s linear infinite;
+
+z-index:1;
+
+}
+
+@keyframes smokeMove{
+
+0%{
+
+transform:translateX(-60px);
+
+}
+
+50%{
+
+transform:translateX(40px);
+
+}
+
+100%{
+
+transform:translateX(-60px);
+
+}
+
+}
+
+/* Logo Shine */
+
+
+
+@keyframes logoShine{
+
+0%{
+
+left:-160%;
+
+}
+
+100%{
+
+left:180%;
+
+}
+
+}
+
+/* CTA Pulse */
+
+.cta .primary{
+
+animation:ctaPulse 2s infinite;
+
+}
+
+@keyframes ctaPulse{
+
+50%{
+
+box-shadow:
+
+0 0 45px rgba(0,194,122,.6);
+
+}
+
+}
+
+/* Scroll Arrow */
+
+.scroll i{
+
+animation:arrowMove 1.3s infinite;
+
+}
+
+@keyframes arrowMove{
+
+50%{
+
+transform:translateY(10px);
+
+}
+
+}
+
+/* Active Slide */
+
+.slide.active{
+
+animation:slideReveal 4s linear;
+
+}
+
+@keyframes slideReveal{
+
+0%{
+
+clip-path:circle(0% at 50% 50%);
+
+}
+
+100%{
+
+clip-path:circle(150% at 50% 50%);
+
+}
+
+}
+
+/* Footer */
+
+.ending::before{
+
+content:"THANK YOU";
+
+display:block;
+
+letter-spacing:12px;
+
+font-size:11px;
+
+color:var(--emerald);
+
+margin-bottom:15px;
+
+}
+
+
+
+/* Hero Typing Text */
+
+#typing{
+
+display:block;
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:72px;
+
+font-style:italic;
+
+font-weight:700;
+
+line-height:1.25;
+
+letter-spacing:2px;
+
+color:#fff;
+
+text-align:center;
+
+text-shadow:0 0 20px rgba(0,194,122,.25);
+
+min-height:260px;
+
+}
+
+#typing span{
+
+color:var(--emerald);
+
+}
+
+@media(max-width:768px){
+
+#typing{
+
+font-size:42px;
+
+min-height:180px;
+
+}
+
+}
+
+footer div{
+    width: 100%;
+    height: 100%;
+    background-color: #00000050;
+    z-index: 90000;
+}
+
+</style>
+
+
+
+</head>
+
+
+
+
+
+
+
+
+
+<body>
+
+
+<!-- <div class="progress"></div> -->
+
+<!-- <div class="cursor"></div -->
+
+<div class="loader">
+
+<h1>LUMORA</h1>
+
+<p>LOADING EXPERIENCE</p>
+
+</div>
+
+<section class="hero">
+    <div class="hero-glow"></div>
+
+<div class="dust">
+
+<span style="left:8%;animation-duration:14s;"></span>
+<span style="left:18%;animation-duration:17s;"></span>
+<span style="left:31%;animation-duration:20s;"></span>
+<span style="left:45%;animation-duration:16s;"></span>
+<span style="left:57%;animation-duration:18s;"></span>
+<span style="left:71%;animation-duration:21s;"></span>
+<span style="left:83%;animation-duration:15s;"></span>
+<span style="left:92%;animation-duration:19s;"></span>
+
+</div>
+
+<div class="hero-content">
+
+<p class="small">
+Luxury Perfume Collection
+</p>
+
+<h1 class="typewriter">
+
+<span id="typing"></span>
+
+</h1>
+
+<p class="description">
+
+Designed for those who don't chase attention...
+
+They leave a lasting impression before saying a single word.
+
+</p>
+
+<div class="hero-buttons">
+
+<!-- <a href="#" class="btn primary">
+
+DISCOVER
+
+</a>
+
+<a href="#" class="btn secondary">
+
+EXPLORE
+
+</a> -->
+
+</div>
+
+</div>
+
+<div class="scroll">
+
+<p>SCROLL</p>
+
+<i class="fa-solid fa-chevron-down"></i>
+
+</div>
+
+</section>
+<!-- =========================
+Cinematic Slider Section
+========================= -->
+
+<section id="showcase" class="showcase">
+
+    <div class="section-title">
+
+        <span>OUR SIGNATURE</span>
+
+        <h2>
+            Crafted To Leave
+            <br>
+            A Lasting Impression
+        </h2>
+
+    </div>
+
+    <div class="slider">
+
+        <div class="slide active">
+
+            <img src="./images/perfume1.jpg" alt="Perfume">
+
+            <div class="overlay"></div>
+
+            <div class="content">
+
+                <h3>Midnight Elegance</h3>
+
+                <p>
+                    A bold scent designed for unforgettable nights,
+                    confidence, and timeless luxury.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="./images/perfume2.jpg" alt="Perfume">
+
+            <div class="overlay"></div>
+
+            <div class="content">
+
+                <h3>Pure Identity</h3>
+
+                <p>
+                    More than fragrance...
+                    a signature people remember long after you leave.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="./images/perfume3.jpg" alt="Perfume">
+
+            <div class="overlay"></div>
+
+            <div class="content">
+
+                <h3>Luxury In Every Drop</h3>
+
+                <p>
+                    Crafted with rare ingredients
+                    for people who expect more.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="./images/perfume4.jpg" alt="Perfume">
+
+            <div class="overlay"></div>
+
+            <div class="content">
+
+                <h3>Designed To Stay</h3>
+
+                <p>
+
+                    Elegant.
+                    Confident.
+                    Unforgettable.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!--=========================
+Experience
+==========================-->
+
+<section class="experience">
+
+    <div class="exp-left">
+
+        <span class="tag">
+            WHY LUMORA
+        </span>
+
+        <h2 class="reveal">
+
+            Luxury Isn't Seen.
+
+            <br>
+
+            It's Remembered.
+
+        </h2>
+
+    </div>
+
+    <div class="exp-right">
+
+        <div class="feature reveal">
+
+            <div class="number">
+                01
+            </div>
+
+            <div>
+
+                <h3>
+                    Long Lasting
+                </h3>
+
+                <p>
+
+                    Designed to stay with you throughout the day without losing its elegant personality.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="feature reveal">
+
+            <div class="number">
+                02
+            </div>
+
+            <div>
+
+                <h3>
+                    Premium Oils
+                </h3>
+
+                <p>
+
+                    Crafted using carefully selected ingredients that create a rich and unforgettable scent.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="feature reveal">
+
+            <div class="number">
+                03
+            </div>
+
+            <div>
+
+                <h3>
+                    Modern Design
+                </h3>
+
+                <p>
+
+                    A bottle that looks as luxurious as the fragrance inside.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="feature reveal">
+
+            <div class="number">
+                04
+            </div>
+
+            <div>
+
+                <h3>
+                    Signature Identity
+                </h3>
+
+                <p>
+
+                    Leave an impression before you even introduce yourself.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!--=========================
+Typewriter Sound
+==========================-->
+
+<audio
+id="typingSound"
+src="./audio/type.mp3.mp3"
+preload="auto">
+</audio>
+
+
+<!--=========================
+Final CTA
+==========================-->
+
+<section class="cta">
+
+    <div class="cta-bg"></div>
+
+    <div class="cta-content reveal">
+
+        <span class="mini-title">
+            THE FINAL TOUCH
+        </span>
+
+        <h2>
+
+            The Fragrance
+            <br>
+            They Never Forget.
+
+        </h2>
+
+        <p>
+
+            Every detail has been crafted to leave an unforgettable
+            impression. Luxury is not something you wear...
+            it's something people remember.
+
+        </p>
+
+        <a href="#contact" class="btn primary">
+
+            EXPERIENCE LUMORA
+
+        </a>
+
+    </div>
+
+</section>
+
+<!--=========================
+Contact
+==========================-->
+
+<section id="contact" class="contact">
+
+<div class="contact-card reveal">
+
+<h2>
+
+Let's Create
+Your Signature.
+
+</h2>
+
+<p>
+
+Contact us and discover
+a new definition of luxury.
+
+</p>
+
+<div class="socials">
+
+<a href="#" class="social">
+
+<i class="fab fa-instagram"></i>
+
+<span>Instagram</span>
+
+</a>
+
+<a href="#" class="social">
+
+<i class="fab fa-facebook-f"></i>
+
+<span>Facebook</span>
+
+</a>
+
+<a href="#" class="social">
+
+<i class="fab fa-tiktok"></i>
+
+<span>TikTok</span>
+
+</a>
+
+<a href="#" class="social">
+
+<i class="fab fa-whatsapp"></i>
+
+<span>WhatsApp</span>
+
+</a>
+
+<a href="#" class="social">
+
+<i class="fa-solid fa-envelope"></i>
+
+<span>Email</span>
+
+</a>
+
+<a href="#" class="social">
+
+<i class="fa-solid fa-phone"></i>
+
+<span>+20 100 000 0000</span>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!--=========================
+Sound Toggle
+==========================-->
+
+<div class="sound-toggle" id="soundBtn">
+
+<i class="fa-solid fa-volume-high"></i>
+
+<span>SOUND</span>
+
+</div>
+
+<!--=========================
+Ambient Light
+==========================-->
+
+<div class="ambient-light"></div>
+
+
+
+<!--=========================
+Luxury Quote
+==========================-->
+
+<section class="quote-section">
+
+<div class="quote-bg"></div>
+
+<div class="quote-content reveal">
+
+<h2>
+
+Luxury
+<br>
+Isn't About Being Seen.
+
+</h2>
+
+<h3>
+
+It's About Being Remembered.
+
+</h3>
+
+<p>
+
+LUMORA is created for people who don't need to speak loudly
+to leave a powerful impression.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<div class="smoke"></div>
+
+<!--=========================
+Ending
+==========================-->
+
+<footer class="ending">
+
+<h2>LUMORA</h2>
+
+<p>
+
+Crafted With Passion • Designed For Luxury
+
+</p>
+
+</footer>
+
+
+
+
+
+<script>
+
+/*=========================
+Loader
+==========================*/
+
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+document
+.querySelector(".loader")
+.classList.add("hide");
+
+},2200);
+
+});
+
+/*=========================
+Cursor
+==========================*/
+
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+
+});
+
+/*=========================
+Progress
+==========================*/
+
+const progress=document.querySelector(".progress");
+
+window.addEventListener("scroll",()=>{
+
+const total=
+
+document.documentElement.scrollHeight-
+window.innerHeight;
+
+const current=
+(window.scrollY/total)*100;
+
+progress.style.width=current+"%";
+
+});
+
+/*=========================
+Typewriter
+==========================*/
+/*=========================
+Luxury Typewriter
+==========================*/
+
+const lines=[
+
+"Luxury Lives Here.",
+
+"Crafted For The Extraordinary.",
+
+"Every Drop Tells A Story.",
+
+"LUMORA."
+
+];
+
+const typing=document.getElementById("typing");
+
+const sound=document.getElementById("typingSound");
+
+let line=0;
+let letter=0;
+
+function playTyping(){
+
+if(!soundEnabled) return;
+
+sound.currentTime=0;
+
+sound.play().catch(()=>{});
+
+}
+
+function typeLine(){
+
+if(line>=lines.length){
+
+return;
+
+}
+
+if(letter<lines[line].length){
+
+typing.innerHTML+=lines[line].charAt(letter);
+
+playTyping();
+
+letter++;
+
+setTimeout(typeLine,95);
+
+}else{
+
+typing.innerHTML+="<br>";
+
+line++;
+
+letter=0;
+
+setTimeout(typeLine,700);
+
+}
+
+}
+
+setTimeout(typeLine,900);
+
+/*=========================
+Slider
+==========================*/
+
+const slides=
+
+document.querySelectorAll(".slide");
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current]
+.classList.remove("active");
+
+current++;
+
+if(current>=slides.length){
+
+current=0;
+
+}
+
+slides[current]
+.classList.add("active");
+
+},4000);
+
+/*=========================
+Reveal Animation
+==========================*/
+
+const revealItems = document.querySelectorAll(".reveal");
+
+function revealScroll(){
+
+const trigger = window.innerHeight * .85;
+
+revealItems.forEach(item=>{
+
+const top = item.getBoundingClientRect().top;
+
+if(top < trigger){
+
+item.classList.add("active");
+
+}
+
+});
+
+}
+
+window.addEventListener("scroll",revealScroll);
+
+revealScroll();
+
+
+/*=========================
+Magnetic Buttons
+==========================*/
+
+const magneticButtons =
+document.querySelectorAll(".primary");
+
+magneticButtons.forEach(button=>{
+
+button.classList.add("magnetic");
+
+button.addEventListener("mousemove",(e)=>{
+
+const rect=
+button.getBoundingClientRect();
+
+const x=
+e.clientX-
+(rect.left+rect.width/2);
+
+const y=
+e.clientY-
+(rect.top+rect.height/2);
+
+button.style.transform=
+
+`translate(${x*.18}px,${y*.18}px)`;
+
+});
+
+button.addEventListener("mouseleave",()=>{
+
+button.style.transform="translate(0,0)";
+
+});
+
+});
+
+/*=========================
+Ambient Light Follow Mouse
+==========================*/
+
+const light=
+
+document.querySelector(".ambient-light");
+
+document.addEventListener("mousemove",(e)=>{
+
+light.style.left=e.clientX+"px";
+
+light.style.top=e.clientY+"px";
+
+});
+
+/*=========================
+Sound Toggle
+==========================*/
+
+let soundEnabled=true;
+
+const soundBtn=
+document.getElementById("soundBtn");
+
+soundBtn.onclick=()=>{
+
+soundEnabled=!soundEnabled;
+
+if(soundEnabled){
+
+soundBtn.innerHTML=
+
+'<i class="fa-solid fa-volume-high"></i><span>SOUND</span>';
+
+}else{
+
+soundBtn.innerHTML=
+
+'<i class="fa-solid fa-volume-xmark"></i><span>MUTED</span>';
+
+sound.pause();
+
+}
+
+};
+
+/*=========================
+Typing Update
+==========================*/
+
+function playTyping(){
+
+if(!soundEnabled) return;
+
+sound.currentTime=0;
+
+sound.play().catch(()=>{});
+
+}
+
+/*=========================
+Parallax
+==========================*/
+
+window.addEventListener("scroll",()=>{
+
+const value=window.scrollY;
+
+const hero=document.querySelector(".hero");
+
+hero.style.backgroundPositionY=value*.35+"px";
+
+});
+
+/*=========================
+Button Ripple
+==========================*/
+
+document.querySelectorAll(".btn").forEach(btn=>{
+
+btn.addEventListener("click",e=>{
+
+let ripple=document.createElement("span");
+
+ripple.className="ripple";
+
+ripple.style.left=e.offsetX+"px";
+
+ripple.style.top=e.offsetY+"px";
+
+btn.appendChild(ripple);
+
+setTimeout(()=>{
+
+ripple.remove();
+
+},700);
+
+});
+
+});
+
+/*=========================
+Auto Reveal Delay
+==========================*/
+
+document.querySelectorAll(".feature").forEach((item,index)=>{
+
+item.style.transitionDelay=
+
+(index*.2)+"s";
+
+});
+
+/*=========================
+Hero Fade While Scroll
+==========================*/
+
+window.addEventListener("scroll",()=>{
+
+const heroContent=
+
+document.querySelector(".hero-content");
+
+heroContent.style.opacity=
+
+1-window.scrollY/700;
+
+});
+
+/*=========================
+Random Glow
+==========================*/
+
+setInterval(()=>{
+
+document.querySelector(".hero-glow").style.opacity=
+
+Math.random()*.4+.5;
+
+},1200);
+
+
+
+
+/*
+
+Image Rotation
+======================*/
+
+document.querySelectorAll(".slide img")
+
+.forEach(img=>{
+
+img.style.transition="7s";
+
+});
+
+setInterval(()=>{
+
+document.querySelector(".slide.active img")
+
+.style.transform=
+
+"scale(1.12) rotate(2deg)";
+
+setTimeout(()=>{
+
+document.querySelector(".slide.active img")
+
+.style.transform=
+
+"scale(1) rotate(0deg)";
+
+},3400);
+
+},4000);
+
+/*=====================
+Buttons Hover Scale
+======================*/
+
+document.querySelectorAll(".btn")
+
+.forEach(btn=>{
+
+btn.addEventListener("mouseenter",()=>{
+
+cursor.style.width="60px";
+
+cursor.style.height="60px";
+
+});
+
+btn.addEventListener("mouseleave",()=>{
+
+cursor.style.width="26px";
+
+cursor.style.height="26px";
+
+});
+
+});
+
+
+/*==============================
+FINAL EFFECTS
+==============================*/
+
+/* Smooth Buttons */
+
+document.querySelectorAll("a").forEach(link=>{
+
+link.addEventListener("click",e=>{
+
+const target=link.getAttribute("href");
+
+if(
+target &&
+target !== "#" &&
+target.startsWith("#")
+){
+
+const element=document.querySelector(target);
+
+if(element){
+
+e.preventDefault();
+
+element.scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+}
+
+});
+
+});
+
+/* Reveal Delay */
+
+document.querySelectorAll(".social")
+
+.forEach((card,index)=>{
+
+card.style.transitionDelay=
+
+(index*.12)+"s";
+
+});
+
+/* Hero Zoom */
+
+setInterval(()=>{
+
+document.querySelector(".hero")
+
+.style.transform="scale(1.02)";
+
+setTimeout(()=>{
+
+document.querySelector(".hero")
+
+.style.transform="scale(1)";
+
+},3500);
+
+},4000);
+
+/* Console Message */
+
+console.clear();
+
+console.log("%cLUMORA",
+
+"font-size:45px;color:#00c27a;font-family:serif;");
+
+console.log("%cLuxury Perfume Landing Page",
+
+"font-size:18px;color:white;");
+
+console.log("%cDesigned by Moaz",
+
+"font-size:16px;color:#00c27a;");
+
+</script>
